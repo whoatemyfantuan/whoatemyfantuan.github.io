@@ -1,0 +1,102 @@
+---
+layout: default
+title: CV
+permalink: /cv/
+body_class: cv-page
+description: Curriculum vitae of Jingxuan (Jason) Xu, PhD student in Statistics at Michigan State University.
+redirect_from:
+  - /resume/
+  - /resume
+---
+{%- comment -%} The CV is built from _data/cv.yml, _data/teaching.yml and _data/publications.yml. {%- endcomment -%}
+{%- assign author = site.author -%}
+{%- assign research = site.data.cv.positions | where: "group", "research" -%}
+{%- assign industry = site.data.cv.positions | where: "group", "industry" -%}
+<article class="wrap cv">
+  <header class="cv-head">
+    <div>
+      <h1 class="cv-name">{{ author.name }}</h1>
+      <p class="cv-role">{{ author.role }}, {{ author.affiliation }}</p>
+      <p class="cv-contact">
+        <a href="mailto:{{ author.email }}">{{ author.email }}</a>
+        <a href="{{ site.url }}{{ site.baseurl }}/">{{ site.url | remove: "https://" }}</a>
+        <span>{{ author.location }}</span>
+      </p>
+    </div>
+    <button class="button print-button" type="button" data-print>{% include icon.html name="printer" %}<span>Print or save as PDF</span></button>
+  </header>
+
+  {%- if author.keywords %}
+  <section class="cv-section" aria-labelledby="cv-interests">
+    <h2 id="cv-interests">Research interests</h2>
+    <p class="cv-wide cv-interests">{{ author.keywords | join: ", " }}</p>
+  </section>
+  {%- endif %}
+
+  <section class="cv-section" aria-labelledby="cv-education">
+    <h2 id="cv-education">Education</h2>
+    <ol class="cv-rows">
+      {%- for item in site.data.cv.education %}
+      {% include cv-row.html item=item %}
+      {%- endfor %}
+    </ol>
+  </section>
+
+  {%- if site.data.publications.size > 0 %}
+  <section class="cv-section" aria-labelledby="cv-publications">
+    <h2 id="cv-publications">Publications</h2>
+    <div class="cv-wide">{% include publications.html %}</div>
+  </section>
+  {%- endif %}
+
+  {%- if research.size > 0 %}
+  <section class="cv-section" aria-labelledby="cv-research">
+    <h2 id="cv-research">Research experience</h2>
+    <ol class="cv-rows">
+      {%- for item in research %}
+      {% include cv-row.html item=item %}
+      {%- endfor %}
+    </ol>
+  </section>
+  {%- endif %}
+
+  {%- if site.data.teaching.size > 0 %}
+  <section class="cv-section" aria-labelledby="cv-teaching">
+    <h2 id="cv-teaching">Teaching</h2>
+    <ol class="cv-rows">
+      {%- for item in site.data.teaching %}
+      <li class="cv-row">
+        <span class="cv-when">{{ item.term }}</span>
+        <div class="cv-what">
+          <p class="cv-title">{{ item.role }}, {{ item.course }}</p>
+          <p class="cv-place">{{ item.place }}. Instructor: {{ item.instructor }}</p>
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+  </section>
+  {%- endif %}
+
+  {%- if industry.size > 0 %}
+  <section class="cv-section" aria-labelledby="cv-industry">
+    <h2 id="cv-industry">Industry experience</h2>
+    <ol class="cv-rows">
+      {%- for item in industry %}
+      {% include cv-row.html item=item %}
+      {%- endfor %}
+    </ol>
+  </section>
+  {%- endif %}
+
+  {%- if site.data.cv.skills %}
+  <section class="cv-section" aria-labelledby="cv-skills">
+    <h2 id="cv-skills">Skills</h2>
+    <dl class="cv-skills">
+      {%- for skill in site.data.cv.skills %}
+      <dt>{{ skill.area }}</dt>
+      <dd>{{ skill.items }}</dd>
+      {%- endfor %}
+    </dl>
+  </section>
+  {%- endif %}
+</article>

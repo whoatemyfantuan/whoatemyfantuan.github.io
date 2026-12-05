@@ -1,0 +1,42 @@
+---
+layout: default
+title: Fantuan’s Math Notes
+permalink: /notes/
+body_class: notes-page
+description: Reading notes and scribed lecture notes by Jingxuan Xu, free to download as PDFs.
+redirect_from:
+  - /math/
+  - /md/
+  - /markdown.html
+---
+{%- comment -%} The notes themselves are listed in _data/notes.yml. {%- endcomment -%}
+{%- assign reading = site.data.notes | where: "kind", "reading" -%}
+{%- assign scribe = site.data.notes | where: "kind", "scribe" -%}
+<div class="wrap">
+  <header class="page-head">
+    <h1 class="page-title">{{ page.title }}</h1>
+    <p class="page-lede">Some of my reading and scribe notes. Feel free to take them if they help.</p>
+  </header>
+
+  {%- if reading.size > 0 %}
+  <section class="notes-group" aria-labelledby="reading-notes">
+    <h2 class="group-title" id="reading-notes">Reading notes</h2>
+    <ul class="shelf">
+      {%- for note in reading %}
+      {% include note-card.html note=note show_kind=false %}
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+
+  {%- if scribe.size > 0 %}
+  <section class="notes-group" aria-labelledby="scribed-lectures">
+    <h2 class="group-title" id="scribed-lectures">Scribed lectures</h2>
+    <ul class="shelf">
+      {%- for note in scribe %}
+      {% include note-card.html note=note %}
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+</div>

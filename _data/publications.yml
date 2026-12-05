@@ -1,0 +1,15 @@
+# Papers, newest first. The Publications block appears on the home page and
+# the CV as soon as this list has an entry. Your name is bolded automatically.
+#
+# Copy this example, remove the # signs and fill it in:
+#
+# - title: "Wasserstein likelihood-free inference for spatial models"
+#   authors: "Jingxuan Xu, Hao Zhang"
+#   venue: "arXiv preprint"
+#   year: 2027
+#   note: "Under review"            # optional
+#   links:                          # optional
+#     - { label: PDF, url: "https://arxiv.org/abs/xxxx.xxxxx" }
+#     - { label: Code, url: "https://github.com/..." }
+
+[]

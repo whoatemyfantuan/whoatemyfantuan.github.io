@@ -1,0 +1,16 @@
+{%- assign note = include.note -%}
+<li class="note">
+  {% include note-cover.html note=note %}
+  <div class="note-info">
+    <h3 class="note-name"><a href="{{ note.pdf | relative_url }}">{{ note.name | default: note.title }}</a></h3>
+    {%- if note.kind == "scribe" %}
+    <p class="note-detail">{{ note.course }}{% if note.lecturer %}<br>{{ note.lecturer }}{% endif %}</p>
+    {%- elsif include.show_kind != false %}
+    <p class="note-detail">Reading notes</p>
+    {%- endif %}
+    <p class="note-detail">PDF, {{ note.pages }} pages, {{ note.date | date: "%b %Y" }}{% if note.status %} <span class="status">{{ note.status }}</span>{% endif %}</p>
+    {%- for version in note.also %}
+    <p class="note-detail"><a href="{{ version.pdf | relative_url }}">{{ version.label }}</a></p>
+    {%- endfor %}
+  </div>
+</li>

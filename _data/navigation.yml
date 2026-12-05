@@ -1,18 +1,11 @@
-# main links links
-main:
-  - title: "Publications"
-    url: /publications/
-
-  - title: "Talks"
-    url: /talks/    
-
-  - title: "Teaching"
-    url: /teaching/    
-        
-  - title: "Math Notes"
-    url: /math/
-    
-  - title: "CV"
-    url: /cv/
-    
-
+# Links in the top bar, in order.
+- title: Research
+  url: /#research
+- title: Notes
+  url: /notes/
+- title: Teaching
+  url: /#teaching
+- title: CV
+  url: /cv/
+- title: Writing
+  url: /writing/

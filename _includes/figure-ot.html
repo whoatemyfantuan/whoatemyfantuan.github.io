@@ -1,0 +1,17 @@
+{%- assign explainer = site.posts | where: "figure_explainer", true | first -%}
+<figure class="ot-figure" data-ot-figure>
+  <div class="ot-stage">
+    <canvas class="ot-canvas" role="img" aria-label="Animation of 600 particles flowing between five point clouds along optimal transport maps: a Gaussian, two moons, a ring, a Gaussian mixture and a clustered spatial point pattern."></canvas>
+  </div>
+  <div class="ot-status">
+    <span class="ot-now" data-ot-now>Gaussian → two moons</span>
+    <span class="ot-tools">
+      <span class="ot-w2" data-ot-w2>W<sub>2</sub> = 0.29</span>
+      <button class="text-button" type="button" data-ot-toggle>Pause</button>
+      <button class="text-button" type="button" data-ot-next aria-label="Next distribution">Next</button>
+    </span>
+  </div>
+  <figcaption>
+    <span class="fig-label">Figure 1.</span> Optimal transport between point clouds. Each of 600 particles follows the W<sub>2</sub>-optimal matching to the next distribution and keeps its color, so you can see where the mass goes.{% if explainer %} <a href="{{ explainer.url | relative_url }}">How it works</a>{% endif %}
+  </figcaption>
+</figure>

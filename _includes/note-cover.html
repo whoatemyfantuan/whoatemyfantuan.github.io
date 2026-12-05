@@ -1,0 +1,15 @@
+{%- comment -%}
+  A miniature of a notes PDF's title page, drawn in HTML. It repeats the title
+  link next to it, so it is hidden from screen readers and skipped by Tab.
+{%- endcomment -%}
+{%- assign note = include.note -%}
+<a class="cover" href="{{ note.pdf | relative_url }}" tabindex="-1" aria-hidden="true">
+  {%- if site.notes.header %}<span class="cover-head">{{ site.notes.header }}</span>{% endif %}
+  {%- if note.series %}<span class="cover-series">{{ note.series }}</span>{% endif %}
+  <span class="cover-rule"></span>
+  <span class="cover-title">{{ note.title }}</span>
+  <span class="cover-rule"></span>
+  <span class="cover-byline"><i>Author:</i> {{ site.author.short_name }}{% if note.lecturer %}<br><i>Lecturer:</i> {{ note.lecturer }}{% endif %}</span>
+  {%- if note.date %}<span class="cover-date">{{ note.date | date: "%B %-d, %Y" }}</span>{% endif %}
+  {%- if site.notes.watermark %}<span class="cover-watermark">{{ site.notes.watermark }}</span>{% endif %}
+</a>

@@ -1,41 +1,81 @@
+# whoatemyfantuan.github.io
 
-# Academic Pages
+The personal site of Jingxuan (Jason) Xu, live at https://whoatemyfantuan.github.io.
 
-![pages-build-deployment](https://github.com/academicpages/academicpages.github.io/actions/workflows/pages/pages-build-deployment/badge.svg)
+It is a [Jekyll](https://jekyllrb.com/) site. GitHub Pages rebuilds it on every
+push to `master`, usually within a minute or two. You can edit every file
+below straight on github.com (open the file, click the pencil icon, then
+"Commit changes").
 
-Academic Pages is a Github Pages template for academic websites.
+## Where things live
 
+| To change…                          | Edit                                   |
+| ----------------------------------- | -------------------------------------- |
+| Name, role, photo, links, keywords  | `_config.yml`                          |
+| The About text on the home page     | `_includes/about.md`                   |
+| Research and projects               | `_data/research.yml`                   |
+| Publications (hidden while empty)   | `_data/publications.yml`               |
+| Math notes                          | `_data/notes.yml` + PDFs in `assets/`  |
+| Teaching                            | `_data/teaching.yml`                   |
+| Education, positions, skills (CV)   | `_data/cv.yml`                         |
+| Top navigation                      | `_data/navigation.yml`                 |
+| Posts                               | `_posts/`                              |
+| Colors, fonts, layout               | `assets/css/site.css`                  |
 
-# Getting Started
+## Common tasks
 
-1. Register a GitHub account if you don't have one and confirm your e-mail (required!)
-1. Click the "Use this template" button in the top right.
-1. On the "New repository" page, enter your repository name as "[your GitHub username].github.io", which will also be your website's URL.
-1. Set site-wide configuration and add your content.
-1. Upload any files (like PDFs, .zip files, etc.) to the `files/` directory. They will appear at https://[your GitHub username].github.io/files/example.pdf.  
-1. Check status by going to the repository settings, in the "GitHub pages" section
-1. (Optional) Use the Jupyter notebooks or python scripts in the `markdown_generator` folder to generate markdown files for publications and talks from a TSV file.
+**Add a set of notes.** Upload the PDF to `assets/` (on GitHub: open the folder,
+then "Add file" and "Upload files"). Then add an entry to `_data/notes.yml`, copying
+one of the existing entries. The cover on the site is drawn from the title,
+series, lecturer and date you enter, so there is no image to make. Links that
+already point to `assets/<name>.pdf` keep working.
 
-See more info at https://academicpages.github.io/
+**Write a post.** Create `_posts/YYYY-MM-DD-short-title.md`. Copy the header
+from `_drafts/post-template.md`. Posts are Markdown. Add `math: true` to the
+header to turn on math: write inline math as `$$x^2$$` and display math as
+`$$ ... $$` on its own lines. The Writing section and the RSS feed update by
+themselves.
 
-## Running Locally
+**Add a paper.** Copy the example in `_data/publications.yml`. A Publications
+block then appears on the home page and the CV, with your name in bold.
 
-When you are initially working your website, it is very useful to be able to preview the changes locally before pushing them to GitHub. To work locally you will need to:
+**Add a link under your name** (GitHub, Google Scholar, ORCID…). In
+`_config.yml`, remove the `#` in front of the matching line under `links:` and
+fill in the URL.
 
-1. Clone the repository and made updates as detailed above.
-1. Make sure you have ruby-dev, bundler, and nodejs installed: `sudo apt install ruby-dev ruby-bundler nodejs`
-1. Run `bundle install` to install ruby dependencies. If you get errors, delete Gemfile.lock and try again.
-1. Run `jekyll serve -l -H localhost` to generate the HTML and serve it from `localhost:4000` the local server will automatically rebuild and refresh the pages on change.
+**Change your photo.** Replace `assets/img/jingxuan-xu.webp` (a square image,
+about 400 by 400 pixels), or point `photo:` in `_config.yml` at a new file.
 
+**Turn off the animation.** Set `figure: false` in `_config.yml`.
 
-# Maintenance 
+**Print the CV.** Open `/cv/` and use "Print or save as PDF". The page is styled
+for paper.
 
-Bug reports and feature requests to the template  should be [submitted via GitHub](https://github.com/academicpages/academicpages.github.io/issues/new/choose). For questions concerning how to style the template, please feel free to start a [new discussion on GitHub](https://github.com/academicpages/academicpages.github.io/discussions).
+## Figure 1
 
-This repository was forked (then detached) by [Stuart Geiger](https://github.com/staeiou) from the [Minimal Mistakes Jekyll Theme](https://mmistakes.github.io/minimal-mistakes/), which is © 2016 Michael Rose and released under the MIT License (see LICENSE.md). It is currently being maintained by [Robert Zupko](https://github.com/rjzupkoii) and additional maintainers would be welcomed.
+The animation on the home page moves 600 particles along exact W2-optimal
+matchings between five point clouds. The data lives in `assets/js/ot-data.js`
+and is generated by `_tools/make_figure_data.py` (needs numpy and scipy):
 
-## Bugfixes and enhancements
+```sh
+python3 _tools/make_figure_data.py --preview
+```
 
-If you have bugfixes and enhancements that you would like to submit as a pull request, you will need to [fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo) this repository as opposed to using it as a template. This will also allow you to [synchronize your copy](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork) of template to your fork as well.
+Edit the shapes in that script, rerun it and commit the new `ot-data.js`.
+The post "How Figure 1 works" explains the math.
 
-Unfortunately, one logistical issue with a template theme like Academic Pages that makes it a little tricky to get bug fixes and updates to the core theme. If you use this template and customize it, you will probably get merge conflicts if you attempt to synchronize. If you want to save your various .yml configuration files and markdown files, you can delete the repository and fork it again. Or you can manually patch.
+## Preview on your own computer (optional)
+
+```sh
+bundle install
+bundle exec jekyll serve
+```
+
+Then open http://localhost:4000.
+
+## Credits
+
+Headings use Computer Modern from [KaTeX](https://katex.org/) (MIT license);
+text uses [Fira Sans](https://github.com/mozilla/Fira) (SIL Open Font License).
+Both are served from this repository, so the site does not depend on Google
+Fonts or other outside hosts.

@@ -1,0 +1,15 @@
+{%- assign item = include.item -%}
+<li class="cv-row">
+  <span class="cv-when">{{ item.when }}</span>
+  <div class="cv-what">
+    <p class="cv-title">{{ item.title }}</p>
+    <p class="cv-place">{{ item.place }}{% if item.note %}. {{ item.note }}{% endif %}</p>
+    {%- if item.details %}
+    <ul class="cv-details">
+      {%- for line in item.details %}
+      <li>{{ line | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </div>
+</li>

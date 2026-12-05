@@ -1,0 +1,62 @@
+# Your math notes, shown on the home page and on /notes/.
+#
+# To add a note: upload the PDF to the assets/ folder, then add an entry below.
+#   title:    full title, as on the PDF's title page (drawn on the cover)
+#   name:     short name shown under the cover
+#   series:   series line from the title page (optional)
+#   kind:     reading (reading notes) or scribe (scribed lectures)
+#   course, lecturer: for scribed lectures (optional)
+#   pdf:      path to the PDF
+#   pages, date: page count and date on the title page
+#   status:   e.g. Updating (optional, shown highlighted)
+#   also:     extra versions of the same notes (optional)
+
+- title: "Notes on Mathematical Analysis I: Analysis on the Real Line"
+  name: Mathematical Analysis I
+  series: Fantuan’s Analysis Notes series Vol. 1
+  kind: reading
+  pdf: /assets/Analysis_I.pdf
+  pages: 189
+  date: 2024-10-30
+
+- title: Notes on Measure Theory and Probability
+  name: Measure Theory and Probability
+  series: Fantuan’s Analysis Notes series Vol. 3
+  kind: reading
+  pdf: /assets/Notes_on_Probability_Theory.pdf
+  pages: 109
+  date: 2025-08-27
+  status: Updating
+
+- title: Selected Topics in Statistical Decision Theory
+  name: Selected Topics in Statistical Decision Theory
+  series: Fantuan’s Scribed Notes series Vol. 1
+  kind: scribe
+  course: S&DS 611, Yale University
+  lecturer: Prof. Harrison Zhou
+  pdf: /assets/Scribe_Selected_Topics_in_Statistical_Decision_Theory.pdf
+  pages: 53
+  date: 2025-05-01
+  also:
+    - label: Pure version
+      pdf: /assets/611_purenotes.pdf
+
+- title: Scribed Notes on Information Theory
+  name: Information Theory
+  series: Fantuan’s Scribed Notes series Vol. 2
+  kind: scribe
+  course: S&DS 664, Yale University
+  lecturer: Prof. Omar Montasser
+  pdf: /assets/Notes_on_Information_Theory.pdf
+  pages: 49
+  date: 2025-04-25
+
+- title: Advanced Optimization Techniques
+  name: Advanced Optimization Techniques
+  series: Fantuan’s Statistics Notes series Vol. 4
+  kind: scribe
+  course: S&DS 632, Yale University
+  lecturer: Prof. Sinho Chewi
+  pdf: /assets/Scribe_Advanced_Optimization_Techniques.pdf
+  pages: 113
+  date: 2025-08-27

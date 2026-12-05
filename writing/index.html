@@ -1,0 +1,23 @@
+---
+layout: default
+title: Writing
+permalink: /writing/
+description: Posts by Jingxuan Xu.
+---
+<div class="wrap">
+  <header class="page-head">
+    <h1 class="page-title">Writing</h1>
+    <p class="page-lede">Posts and updates. Subscribe with the <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a>.</p>
+  </header>
+  {%- if site.posts.size > 0 %}
+  {%- assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+  {%- for year in years %}
+  <section class="year-group" aria-labelledby="year-{{ year.name }}">
+    <h2 class="group-title" id="year-{{ year.name }}">{{ year.name }}</h2>
+    {% include post-list.html posts=year.items %}
+  </section>
+  {%- endfor %}
+  {%- else %}
+  <p>No posts yet.</p>
+  {%- endif %}
+</div>

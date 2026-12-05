@@ -1,0 +1,141 @@
+---
+layout: default
+body_class: home
+scripts:
+  - /assets/js/ot-data.js
+  - /assets/js/figure.js
+redirect_from:
+  - /about/
+  - /about.html
+---
+{%- comment -%}
+  The home page. Most text comes from _config.yml (name, links), _includes/about.md
+  (your bio) and the lists in _data/. You rarely need to edit this file.
+{%- endcomment -%}
+{%- assign author = site.author -%}
+
+<section class="wrap hero" aria-label="Introduction">
+  <div class="hero-text">
+    <img class="portrait" src="{{ author.photo | relative_url }}" alt="Portrait of {{ author.short_name }}" width="112" height="112">
+    <h1 class="hero-name">{{ author.name }}</h1>
+    <p class="hero-role">{{ author.role }} at <a href="{{ author.affiliation_url }}">{{ author.affiliation }}</a></p>
+    <p class="hero-lede">{{ author.lede }}</p>
+    <ul class="hero-links">
+      {%- for link in site.links %}
+      {%- if link.url contains "://" or link.url contains "mailto:" %}{% assign href = link.url %}{% else %}{% assign href = link.url | relative_url %}{% endif %}
+      <li><a href="{{ href }}">{% include icon.html name=link.icon %}<span>{{ link.label }}</span></a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+  {%- if site.figure %}
+  {% include figure-ot.html %}
+  {%- endif %}
+</section>
+
+<div class="wrap">
+
+  <section class="section" id="about" aria-labelledby="about-title">
+    <h2 class="section-title" id="about-title">{% include anchor.html id="about" %}About</h2>
+    <div class="section-body prose">
+      {%- capture about %}{% include about.md %}{% endcapture %}
+      {{ about | markdownify }}
+    </div>
+    {%- if author.keywords %}
+    <aside class="section-aside">
+      <p><i class="aside-lead">Keywords:</i> {{ author.keywords | join: ", " }}.</p>
+    </aside>
+    {%- endif %}
+  </section>
+
+  <section class="section" id="research" aria-labelledby="research-title">
+    <h2 class="section-title" id="research-title">{% include anchor.html id="research" %}Research and projects</h2>
+    <div class="section-body">
+      <ul class="entries">
+        {%- for item in site.data.research %}
+        <li class="entry">
+          <h3 class="entry-title">{{ item.title }}{% if item.status %} <span class="status">{{ item.status }}</span>{% endif %}</h3>
+          {%- if item.meta %}<p class="entry-meta">{{ item.meta }}</p>{% endif %}
+          {%- if item.summary %}<p class="entry-text">{{ item.summary }}</p>{% endif %}
+          {%- if item.links %}
+          <p class="entry-links">
+            {%- for link in item.links %}
+            <a href="{% if link.url contains '://' %}{{ link.url }}{% else %}{{ link.url | relative_url }}{% endif %}">{{ link.label }}</a>
+            {%- endfor %}
+          </p>
+          {%- endif %}
+        </li>
+        {%- endfor %}
+      </ul>
+      {%- if site.data.publications.size > 0 %}
+      <h3 class="subsection-title" id="publications">Publications</h3>
+      {% include publications.html %}
+      {%- endif %}
+    </div>
+  </section>
+
+  <section class="section" id="notes" aria-labelledby="notes-title">
+    <h2 class="section-title" id="notes-title">{% include anchor.html id="notes" %}Math notes</h2>
+    <div class="section-body">
+      <p class="section-intro">Some of my reading and scribe notes, written in LaTeX. Feel free to take them if they help.</p>
+    </div>
+    {%- assign total_pages = 0 %}
+    {%- for note in site.data.notes %}{% assign total_pages = total_pages | plus: note.pages %}{% endfor %}
+    <aside class="section-aside">
+      <p>{{ site.data.notes.size }} sets of notes, {{ total_pages }} pages in all. <a href="{{ '/notes/' | relative_url }}">All notes, by type</a></p>
+    </aside>
+    <ul class="shelf section-wide">
+      {%- for note in site.data.notes %}
+      {% include note-card.html note=note %}
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <section class="section" id="teaching" aria-labelledby="teaching-title">
+    <h2 class="section-title" id="teaching-title">{% include anchor.html id="teaching" %}Teaching</h2>
+    <div class="section-body">
+      <ul class="entries entries-compact">
+        {%- for item in site.data.teaching %}
+        <li class="entry">
+          <h3 class="entry-title">{{ item.course }}</h3>
+          <p class="entry-meta">{{ item.role }}, {{ item.place }}, {{ item.term }}. Instructor: {{ item.instructor }}</p>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="experience" aria-labelledby="experience-title">
+    <h2 class="section-title" id="experience-title">{% include anchor.html id="experience" %}Experience</h2>
+    <div class="section-body">
+      {%- assign timeline = site.data.cv.education | concat: site.data.cv.positions | sort: "start" | reverse %}
+      <ol class="timeline">
+        {%- for item in timeline %}
+        <li class="tl-item{% unless item.group %} tl-degree{% endunless %}">
+          <span class="tl-when">{{ item.when }}</span>
+          <div class="tl-what">
+            <p class="tl-title">{{ item.title }}</p>
+            <p class="tl-place">{{ item.place }}</p>
+          </div>
+        </li>
+        {%- endfor %}
+      </ol>
+    </div>
+    <aside class="section-aside">
+      <p class="legend"><span class="legend-dot legend-degree"></span>Degree <span class="legend-dot"></span>Position</p>
+      <p><a href="{{ '/cv/' | relative_url }}">Full CV</a>, with details. It prints cleanly to PDF.</p>
+    </aside>
+  </section>
+
+  {%- if site.posts.size > 0 %}
+  <section class="section" id="writing" aria-labelledby="writing-title">
+    <h2 class="section-title" id="writing-title">{% include anchor.html id="writing" %}Writing</h2>
+    <div class="section-body">
+      {% include post-list.html posts=site.posts limit=3 %}
+    </div>
+    <aside class="section-aside">
+      <p><a href="{{ '/writing/' | relative_url }}">All writing</a>. Follow along with the <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a>.</p>
+    </aside>
+  </section>
+  {%- endif %}
+
+</div>

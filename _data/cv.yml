@@ -1,0 +1,68 @@
+# Your CV. The home page timeline uses education and positions (newest first);
+# the /cv/ page shows everything, including the details lists.
+#   when: what is printed; start: a number used for sorting (newest first)
+
+education:
+  - when: 2025–present
+    start: 2025
+    title: PhD in Statistics
+    place: Michigan State University
+    note: Advisor Prof. Hao Zhang
+  - when: 2023–2025
+    start: 2023
+    title: MPH in Biostatistics
+    place: Yale University
+    note: Thesis advisors Prof. Shuangge Ma, Prof. Zhenqiu Lin and Prof. Hao Mei
+  - when: 2019–2023
+    start: 2019
+    title: BSc in Mathematics
+    place: Xi’an Jiaotong-Liverpool University (2019–2021) and University of Liverpool (2021–2023)
+    note: Joint 2+2 program
+
+positions:
+  - when: 2023–2025
+    start: 2023.9
+    title: Graduate Research Assistant
+    place: Yale University
+    group: research
+    note: With Prof. Shuangge Ma
+    details:
+      - Used conditional graphical models to construct the clinical human disease network.
+  - when: Summer 2022
+    start: 2022.6
+    title: Statistical Researcher, summer industrial research project
+    place: University of Liverpool
+    group: research
+    note: Supervised by Dr. Emmanuel Coffie
+    details:
+      - Built a Ghana mortality table with negative binomial regression in R and forecast death rates for 2021–2025 as a pricing basis.
+      - "Report: [Constructing Ghana Mortality Table via Negative Binomial Regression](/assets/Report_Group5.pdf)"
+  - when: Summer 2022
+    start: 2022.5
+    title: Biostatistics Programmer (intern)
+    place: Sanofi, Biostatistics Department
+    group: industry
+    details:
+      - Analyzed the efficacy of experimental drugs in clinical studies with SAS, using hypothesis tests and statistical models.
+      - Used Markov chain Monte Carlo to model changes in the target variable across study visits.
+  - when: Summer 2021
+    start: 2021.5
+    title: Recommendation Algorithm Intern
+    place: Didi Chuxing, Map Division
+    group: industry
+    details:
+      - Ran feature-ablation experiments on a Wide & Deep pick-up point recommendation model; analysis of Wi-Fi features improved location accuracy by 0.12 percentage points.
+      - Built a daily-updated training pipeline with knowledge distillation and online learning (Spark, TensorFlow), with online gains of up to 0.15 percentage points.
+  - when: Summer 2020
+    start: 2020.5
+    title: Data Analyst Intern
+    place: Lianchu Securities, Sales Department
+    group: industry
+    details:
+      - Analyzed fund client billing data and used R and SAS to find anomalies for the annual audit.
+
+skills:
+  - area: Programming
+    items: R (advanced); MATLAB and Python (intermediate); Java and Maple (basic)
+  - area: Methods
+    items: Statistical analysis, applied mathematics
