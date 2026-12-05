@@ -19,7 +19,7 @@ below straight on github.com (open the file, click the pencil icon, then
 | Teaching                            | `_data/teaching.yml`                   |
 | Education, positions, skills (CV)   | `_data/cv.yml`                         |
 | Top navigation                      | `_data/navigation.yml`                 |
-| Posts                               | `_posts/`                              |
+| Blog posts and their topics         | `_posts/` (instructions inside)        |
 | Colors, fonts, layout               | `assets/css/site.css`                  |
 
 ## Common tasks
@@ -30,11 +30,10 @@ one of the existing entries. The cover on the site is drawn from the title,
 series, lecturer and date you enter, so there is no image to make. Links that
 already point to `assets/<name>.pdf` keep working.
 
-**Write a post.** Create `_posts/YYYY-MM-DD-short-title.md`. Copy the header
-from `_drafts/post-template.md`. Posts are Markdown. Add `math: true` to the
-header to turn on math: write inline math as `$$x^2$$` and display math as
-`$$ ... $$` on its own lines. The Writing section and the RSS feed update by
-themselves.
+**Write a blog post, or post a PDF of notes.** Open the `_posts` folder on
+GitHub: its README shows the header to paste and how to attach a PDF. Each post
+lists its topics in `topics: [...]`; they become filters on the Blog page. The
+Blog page, the home page and the RSS feed update by themselves.
 
 **Add a paper.** Copy the example in `_data/publications.yml`. A Publications
 block then appears on the home page and the CV, with your name in bold.
@@ -62,7 +61,6 @@ python3 _tools/make_figure_data.py --preview
 ```
 
 Edit the shapes in that script, rerun it and commit the new `ot-data.js`.
-The post "How Figure 1 works" explains the math.
 
 ## Preview on your own computer (optional)
 

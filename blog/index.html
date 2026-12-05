@@ -1,0 +1,62 @@
+---
+layout: default
+title: Blog
+permalink: /blog/
+post_list: 1000
+description: Posts and notes by Jingxuan Xu, sorted by topic.
+redirect_from:
+  - /writing/
+---
+{%- comment -%}
+  Every post in _posts/, newest first, with a topic filter. Topics come from
+  the `topics:` line of each post. How to post: see _posts/README.md.
+{%- endcomment -%}
+{%- assign all_topics = "" | split: "" -%}
+{%- for post in site.posts -%}
+  {%- for topic in post.topics -%}
+    {%- assign all_topics = all_topics | push: topic -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- assign topic_names = all_topics | uniq | sort_natural -%}
+<div class="wrap">
+  <header class="page-head">
+    <h1 class="page-title">Blog</h1>
+    <p class="page-lede">Posts and notes, sorted by topic. Subscribe with the <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a>.</p>
+  </header>
+
+  {%- if site.posts.size > 0 %}
+  <div class="blog">
+    {%- if topic_names.size > 0 %}
+    <nav class="topic-filter" aria-label="Topics" data-topic-filter>
+      <a class="topic" href="#all" data-topic="" aria-current="true">All <span class="topic-count">{{ site.posts.size }}</span></a>
+      {%- for name in topic_names %}
+      {%- assign count = 0 %}
+      {%- for topic in all_topics %}{% if topic == name %}{% assign count = count | plus: 1 %}{% endif %}{% endfor %}
+      <a class="topic" href="#topic-{{ name | slugify }}" data-topic="{{ name | slugify }}"><span class="topic-name">{{ name }}</span> <span class="topic-count">{{ count }}</span></a>
+      {%- endfor %}
+    </nav>
+    <p class="filter-status" data-filter-status aria-live="polite"></p>
+    {%- endif %}
+
+    {% include post-list.html posts=site.posts on_blog=true heading="h2" %}
+
+    {%- if topic_names.size > 0 %}
+    <section class="by-topic" aria-labelledby="by-topic-title">
+      <h2 class="group-title" id="by-topic-title">By topic</h2>
+      {%- for name in topic_names %}
+      <h3 class="by-topic-name" id="topic-{{ name | slugify }}">{{ name }}</h3>
+      <ul>
+        {%- for post in site.posts %}
+        {%- if post.topics contains name %}
+        <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+        {%- endif %}
+        {%- endfor %}
+      </ul>
+      {%- endfor %}
+    </section>
+    {%- endif %}
+  </div>
+  {%- else %}
+  <p class="empty-state">No posts yet.</p>
+  {%- endif %}
+</div>

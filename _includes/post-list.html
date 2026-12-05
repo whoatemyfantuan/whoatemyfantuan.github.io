@@ -1,12 +1,34 @@
+{%- comment -%}
+  A list of posts. Parameters: posts, limit (optional), heading (h2 or h3),
+  on_blog (true on the Blog page, so topic links filter in place).
+{%- endcomment -%}
 {%- assign lim = include.limit | default: 1000 -%}
+{%- assign tag = include.heading | default: "h3" -%}
+{%- if include.on_blog %}{% assign topic_base = "" %}{% else %}{% assign topic_base = '/blog/' | relative_url %}{% endif -%}
 <ul class="post-list">
   {%- for post in include.posts limit: lim %}
-  <li class="post-item">
+  {%- capture slugs %}{% for topic in post.topics %}{{ topic | slugify }} {% endfor %}{% endcapture %}
+  <li class="post-item" data-post-topics="{{ slugs | strip }}">
     <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
-    <div>
-      <h3 class="post-item-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+    <div class="post-item-body">
+      <{{ tag }} class="post-item-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></{{ tag }}>
       {%- if post.description %}
-      <p>{{ post.description }}</p>
+      <p class="post-item-text">{{ post.description }}</p>
+      {%- else %}
+      {%- assign excerpt = post.excerpt | strip_html | strip %}
+      {%- if excerpt != "" %}
+      <p class="post-item-text">{{ excerpt | truncatewords: 32 }}</p>
+      {%- endif %}
+      {%- endif %}
+      {%- if post.topics or post.pdf %}
+      <p class="post-item-meta">
+        {%- for topic in post.topics %}
+        <a class="topic topic-sm" href="{{ topic_base }}#topic-{{ topic | slugify }}">{{ topic }}</a>
+        {%- endfor %}
+        {%- if post.pdf %}
+        <span class="pdf-tag">PDF{% if post.pages %}, {{ post.pages }} pages{% endif %}</span>
+        {%- endif %}
+      </p>
       {%- endif %}
     </div>
   </li>

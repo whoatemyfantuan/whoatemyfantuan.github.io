@@ -6,7 +6,7 @@
       {%- for item in site.data.navigation %}
       {%- assign current = false %}
       {%- if page.url == item.url %}{% assign current = true %}{% endif %}
-      {%- if item.url == "/writing/" and page.collection == "posts" %}{% assign current = true %}{% endif %}
+      {%- if item.url == "/blog/" and page.collection == "posts" %}{% assign current = true %}{% endif %}
       <a href="{{ item.url | relative_url }}"{% if current %} aria-current="page"{% endif %}>{{ item.title }}</a>
       {%- endfor %}
     </nav>

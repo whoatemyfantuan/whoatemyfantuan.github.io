@@ -2,23 +2,41 @@
 layout: default
 body_class: post-page
 ---
-{%- assign words = content | strip_html | number_of_words -%}
+{%- assign body = content | strip -%}
+{%- assign words = body | strip_html | number_of_words -%}
 {%- assign minutes = words | divided_by: 200 | plus: 1 -%}
 <article class="wrap post">
   <header class="post-head">
     <p class="post-meta">
-      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>, {{ minutes }} min read
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      {%- if words >= 150 %}, {{ minutes }} min read{% endif %}
     </p>
     <h1 class="post-title">{{ page.title }}</h1>
     {%- if page.description %}
     <p class="post-lede">{{ page.description }}</p>
     {%- endif %}
+    {%- if page.topics %}
+    <p class="post-topics">
+      <span class="visually-hidden">Topics:</span>
+      {%- for topic in page.topics %}
+      <a class="topic topic-sm" href="{{ '/blog/' | relative_url }}#topic-{{ topic | slugify }}">{{ topic }}</a>
+      {%- endfor %}
+    </p>
+    {%- endif %}
   </header>
+
+  {%- if page.pdf %}
+  {% include pdf-block.html %}
+  {%- endif %}
+
+  {%- if body != "" %}
   <div class="prose">
     {{ content }}
   </div>
+  {%- endif %}
+
   <footer class="post-foot">
-    <a href="{{ '/writing/' | relative_url }}">All writing</a>
+    <a href="{{ '/blog/' | relative_url }}">All posts</a>
     {%- if page.next %}
     <a href="{{ page.next.url | relative_url }}">Newer: {{ page.next.title }}</a>
     {%- endif %}

@@ -587,15 +587,15 @@ sub { line-height: 0; }
 
 /* ---- Post lists -------------------------------------------------------- */
 
-.post-list { margin: 0; padding: 0; list-style: none; }
+.post-list { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--rule); }
 .post-item {
   display: grid;
   grid-template-columns: var(--when) minmax(0, 1fr);
   column-gap: 34px;
-  padding-block: 16px;
+  padding-block: 18px;
   border-top: 1px solid var(--rule);
 }
-.post-item:last-child { border-bottom: 1px solid var(--rule); }
+.post-item[hidden] { display: none; }
 .post-item time {
   color: var(--ink-2);
   font-size: 15px;
@@ -606,10 +606,83 @@ sub { line-height: 0; }
 .post-item-title { font-size: 22px; line-height: 28px; }
 .post-item-title a { color: var(--ink); text-decoration: none; }
 .post-item-title a:hover { color: var(--accent); text-decoration: underline; }
-.post-item p { margin: 6px 0 0; color: var(--ink-2); font-size: 15.5px; }
+.post-item-text { margin: 6px 0 0; color: var(--ink-2); font-size: 15.5px; }
+.post-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 12px 0 0;
+}
+.pdf-tag { margin-left: 4px; color: var(--ink-2); font-size: 13.5px; }
 
-.year-group { max-width: calc(var(--when) + 34px + var(--measure)); }
-.year-group + .year-group { margin-top: 56px; }
+/* ---- Blog and topics ---------------------------------------------------- */
+
+.blog { max-width: calc(var(--when) + 34px + var(--measure)); }
+
+.topic-filter { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+
+.topic {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 5px 13px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+}
+.topic:hover { color: var(--ink); border-color: var(--ink-3); }
+.topic[aria-current="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.topic[aria-current="true"]:hover { color: var(--paper); }
+.topic-count { color: var(--ink-3); font-size: 13px; font-variant-numeric: tabular-nums; }
+.topic[aria-current="true"] .topic-count { color: inherit; opacity: 0.72; }
+.topic-sm { padding: 2px 10px; color: var(--ink-2); font-size: 13.5px; }
+
+.filter-status { min-height: 1.6em; margin: 0 0 22px; color: var(--ink-2); font-size: 15px; }
+
+.by-topic { margin-top: 64px; }
+.js .by-topic { display: none; }
+.by-topic-name { margin: 26px 0 8px; font-size: 21px; }
+.by-topic ul { margin: 0; padding-left: 1.2em; }
+
+.empty-state { color: var(--ink-2); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A post's topics and attached PDF */
+.post-topics { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; }
+
+.pdf-block { margin-bottom: 52px; }
+.pdf-card { display: flex; align-items: center; gap: 28px; max-width: var(--measure); }
+.pdf-cover { flex: none; width: 132px; }
+.pdf-name { margin: 0 0 4px; font-family: var(--serif); font-size: 21px; line-height: 1.3; }
+.pdf-meta { margin: 0 0 16px; color: var(--ink-2); font-size: 15px; }
+.pdf-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin: 0; font-size: 15px; font-weight: 500; }
+a.button { text-decoration: none; }
+.pdf-frame {
+  display: block;
+  width: 100%;
+  max-width: 980px;
+  height: min(82vh, 980px);
+  margin-top: 36px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper);
+}
 
 /* ---- Pages and posts --------------------------------------------------- */
 
@@ -740,6 +813,9 @@ sub { line-height: 0; }
   .tl-item::after { left: calc(var(--when) + 6px); }
   .tl-when, .post-item time, .cv-when, .cv-skills dt { font-size: 14px; }
   .post-item-title { font-size: 20px; line-height: 1.3; }
+  .pdf-frame { display: none; }
+  .pdf-card { gap: 18px; }
+  .pdf-cover { width: 104px; }
 }
 
 @media (max-width: 480px) {

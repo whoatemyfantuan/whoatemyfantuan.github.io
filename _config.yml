@@ -5,7 +5,7 @@ title: Jingxuan (Jason) Xu
 tagline: PhD student in Statistics, Michigan State University
 description: >-
   PhD student in Statistics at Michigan State University, working on optimal
-  transport and spatial statistics. Research, math notes and writing.
+  transport and spatial statistics. Research, math notes and a blog.
 url: https://whoatemyfantuan.github.io
 baseurl: ""
 lang: en
@@ -68,7 +68,7 @@ kramdown:
   hard_wrap: false
   syntax_highlighter: rouge
 
-permalink: /writing/:year/:title/
+permalink: /blog/:year/:title/
 
 defaults:
   - scope:
@@ -80,6 +80,7 @@ defaults:
       type: posts
     values:
       layout: post
+      math: true
   - scope:
       path: ""
       type: pages

@@ -1,0 +1,23 @@
+{%- comment -%}
+  The PDF attached to a post (front matter `pdf:`): a cover, buttons, and an
+  in-page reader on wide screens (hide it with `embed: false`).
+{%- endcomment -%}
+{%- assign pdf_url = page.pdf | relative_url -%}
+<section class="pdf-block" aria-label="PDF">
+  <div class="pdf-card">
+    <div class="pdf-cover">{% include note-cover.html note=page %}</div>
+    <div class="pdf-info">
+      {%- if page.series %}
+      <p class="pdf-name">{{ page.series }}</p>
+      {%- endif %}
+      <p class="pdf-meta">PDF{% if page.pages %}, {{ page.pages }} pages{% endif %}</p>
+      <p class="pdf-actions">
+        <a class="button" href="{{ pdf_url }}">{% include icon.html name="file" %}<span>Open PDF</span></a>
+        <a href="{{ pdf_url }}" download>Download</a>
+      </p>
+    </div>
+  </div>
+  {%- unless page.embed == false %}
+  <iframe class="pdf-frame" src="{{ pdf_url }}#view=FitH" title="{{ page.title | escape }} (PDF)" loading="lazy"></iframe>
+  {%- endunless %}
+</section>

@@ -8,6 +8,7 @@
       theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     }
     document.documentElement.setAttribute("data-theme", theme);
+    document.documentElement.classList.add("js");
   })();
 </script>
 <link rel="preload" href="{{ '/assets/fonts/fira-sans-400.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
@@ -20,7 +21,15 @@
 <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
 {% seo %}
 {% feed_meta %}
-{%- if page.math %}
+{%- comment -%} Load KaTeX on posts, and on lists of posts whose titles or summaries contain math. {%- endcomment -%}
+{%- assign needs_math = page.math -%}
+{%- if page.post_list -%}
+  {%- for post in site.posts limit: page.post_list -%}
+    {%- capture listed %}{{ post.title }} {{ post.description }} {% unless post.description %}{{ post.excerpt | strip_html }}{% endunless %}{% endcapture -%}
+    {%- if listed contains "$" or listed contains "\(" or listed contains "\[" %}{% assign needs_math = true %}{% endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- if needs_math %}
 <link rel="stylesheet" href="{{ '/assets/katex/katex.min.css' | relative_url }}">
 <script defer src="{{ '/assets/katex/katex.min.js' | relative_url }}"></script>
 <script defer src="{{ '/assets/katex/contrib/auto-render.min.js' | relative_url }}"></script>
