@@ -11,14 +11,6 @@
 #   status:   e.g. Updating (optional, shown highlighted)
 #   also:     extra versions of the same notes (optional)
 
-- title: "Notes on Mathematical Analysis I: Analysis on the Real Line"
-  name: Mathematical Analysis I
-  series: Fantuan’s Analysis Notes series Vol. 1
-  kind: reading
-  pdf: /assets/Analysis_I.pdf
-  pages: 189
-  date: 2024-10-30
-
 - title: Notes on Measure Theory and Probability
   name: Measure Theory and Probability
   series: Fantuan’s Analysis Notes series Vol. 3
