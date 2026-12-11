@@ -33,7 +33,7 @@ already point to `assets/<name>.pdf` keep working.
 **Write a blog post, or post a PDF of notes.** Open the `_posts` folder on
 GitHub: its README shows the header to paste and how to attach a PDF. Each post
 lists its topics in `topics: [...]`; they become filters on the Blog page. The
-Blog page, the home page and the RSS feed update by themselves.
+Blog page and the home page update by themselves.
 
 **Add a paper.** Copy the example in `_data/publications.yml`. A Publications
 block then appears on the home page and the CV, with your name in bold.
