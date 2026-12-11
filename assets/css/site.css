@@ -412,6 +412,29 @@ sub { line-height: 0; }
 }
 .prose pre code { padding: 0; background: none; font-size: inherit; }
 
+/* Contents list made by {:toc} in a post */
+.prose .toc-title { margin: 0 0 6px; font-family: var(--serif); font-size: 19px; }
+.prose #markdown-toc { margin: 0 0 2.2em; padding-left: 0; list-style: none; font-size: 15.5px; }
+.prose #markdown-toc ul { margin: 2px 0 0; padding-left: 1.4em; list-style: none; }
+.prose #markdown-toc li + li { margin-top: 2px; }
+
+/* Tables in the style of LaTeX's booktabs: three rules, no grid */
+.table-scroll { margin: 1.6em 0; overflow-x: auto; }
+.prose table.booktabs { width: auto; min-width: 100%; margin: 0; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+.prose table.booktabs th, .prose table.booktabs td { border: 0; padding: 9px 14px; vertical-align: middle; white-space: nowrap; }
+.prose table.booktabs thead th { border-bottom: 1px solid var(--ink); font-weight: 500; }
+.prose table caption {
+  caption-side: bottom;
+  padding-top: 10px;
+  font-family: var(--serif);
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: var(--ink-2);
+  text-align: left;
+  white-space: normal;
+}
+.table-label { color: var(--ink); }
+
 .prose .katex { font-size: 1.1em; }
 .prose .katex-display { margin: 1.3em 0; padding: 4px 0; overflow-x: auto; overflow-y: hidden; }
 
