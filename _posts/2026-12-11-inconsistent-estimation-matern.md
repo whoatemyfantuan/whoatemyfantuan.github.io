@@ -1,6 +1,5 @@
 ---
 title: Inconsistent Estimation of Parameters in Matérn Covariance
-description: The Matérn covariance class, the modified Bessel function behind it, and which of its parameters data in a fixed region can pin down.
 topics: [Spatial statistics]
 ---
 

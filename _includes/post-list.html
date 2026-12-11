@@ -14,11 +14,6 @@
       <{{ tag }} class="post-item-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></{{ tag }}>
       {%- if post.description %}
       <p class="post-item-text">{{ post.description }}</p>
-      {%- else %}
-      {%- assign excerpt = post.excerpt | strip_html | strip %}
-      {%- if excerpt != "" %}
-      <p class="post-item-text">{{ excerpt | truncatewords: 32 }}</p>
-      {%- endif %}
       {%- endif %}
       {%- if post.topics or post.pdf %}
       <p class="post-item-meta">

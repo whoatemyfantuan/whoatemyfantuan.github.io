@@ -48,6 +48,7 @@ redirect_from:
     {%- endif %}
   </section>
 
+  {%- if site.data.research.size > 0 or site.data.publications.size > 0 %}
   <section class="section" id="research" aria-labelledby="research-title">
     <h2 class="section-title" id="research-title">{% include anchor.html id="research" %}Research and projects</h2>
     <div class="section-body">
@@ -73,6 +74,7 @@ redirect_from:
       {%- endif %}
     </div>
   </section>
+  {%- endif %}
 
   <section class="section" id="notes" aria-labelledby="notes-title">
     <h2 class="section-title" id="notes-title">{% include anchor.html id="notes" %}Math notes</h2>

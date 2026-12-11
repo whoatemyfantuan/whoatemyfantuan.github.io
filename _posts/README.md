@@ -14,7 +14,7 @@ commit them.
    ```yaml
    ---
    title: Notes on Martingales
-   description: One sentence that shows in the list of posts.
+   description: One sentence under the title and in the list of posts (optional).
    topics: [Probability, Stochastic processes]
    ---
    ```

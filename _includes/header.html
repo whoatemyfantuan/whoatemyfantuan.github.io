@@ -4,6 +4,7 @@
     <a class="brand" href="{{ '/' | relative_url }}">{{ site.author.short_name }}</a>
     <nav class="site-nav" aria-label="Main">
       {%- for item in site.data.navigation %}
+      {%- if item.url == "/#research" and site.data.research.size == 0 and site.data.publications.size == 0 %}{% continue %}{% endif %}
       {%- assign current = false %}
       {%- if page.url == item.url %}{% assign current = true %}{% endif %}
       {%- if item.url == "/blog/" and page.collection == "posts" %}{% assign current = true %}{% endif %}

@@ -1,35 +1,15 @@
-# Research and projects, newest first. Shown on the home page.
-#   status: shown highlighted (optional), e.g. In progress
-#   links:  buttons under the entry (optional)
+# Research and projects, newest first. Shown on the home page; the section and
+# the Research link in the top bar appear as soon as this list has an entry.
+#
+# Copy this example, remove the # signs and fill it in:
+#
+# - title: Wasserstein likelihood-free inference for spatial models
+#   meta: PhD research at Michigan State University, with Prof. Hao Zhang
+#   status: In progress                  # optional, shown highlighted
+#   summary: >-
+#     One or two sentences about the project.
+#   links:                               # optional
+#     - label: Paper (PDF)
+#       url: /assets/your-file.pdf
 
-- title: Wasserstein likelihood-free inference for spatial models
-  meta: PhD research at Michigan State University, with Prof. Hao Zhang
-  status: In progress
-  summary: >-
-    A framework for likelihood-free inference and model checking built on
-    optimal transport, for spatial models and, more generally, statistical
-    models on random fields.
-
-- title: Clinical human disease networks from conditional graphical models
-  meta: Graduate research assistant at Yale University, with Prof. Shuangge Ma, 2023–2025
-  summary: >-
-    Using conditional graphical models to construct a network of clinical
-    human diseases.
-
-- title: Constructing a Ghana mortality table via negative binomial regression
-  meta: >-
-    Summer industrial research project (MATH391), University of Liverpool, 2022.
-    With Lina Peng, Yujia Li and Tianze Shang; supervised by Dr. Emmanuel Coffie
-  summary: >-
-    Fitted a negative binomial regression model of mortality in Ghana, built a
-    mortality table from it and forecast death rates for 2021–2025 as a
-    pricing basis.
-  links:
-    - label: Report (PDF, 71 pages)
-      url: /assets/Report_Group5.pdf
-
-- title: Jason’s Math Videos
-  meta: A YouTube channel of math videos
-  links:
-    - label: Visit the channel
-      url: https://www.youtube.com/@JasonsMathVideos
+[]
