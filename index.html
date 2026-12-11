@@ -113,7 +113,8 @@ redirect_from:
   <section class="section" id="experience" aria-labelledby="experience-title">
     <h2 class="section-title" id="experience-title">{% include anchor.html id="experience" %}Experience</h2>
     <div class="section-body">
-      {%- assign timeline = site.data.cv.education | concat: site.data.cv.positions | sort: "start" | reverse %}
+      {%- assign home_positions = site.data.cv.positions | where_exp: "item", "item.home != false" %}
+      {%- assign timeline = site.data.cv.education | concat: home_positions | sort: "start" | reverse %}
       <ol class="timeline">
         {%- for item in timeline %}
         <li class="tl-item{% unless item.group %} tl-degree{% endunless %}">
@@ -128,7 +129,7 @@ redirect_from:
     </div>
     <aside class="section-aside">
       <p class="legend"><span class="legend-dot legend-degree"></span>Degree <span class="legend-dot"></span>Position</p>
-      <p><a href="{{ '/cv/' | relative_url }}">Full CV</a>, with details. It prints cleanly to PDF.</p>
+      <p><a href="{{ '/cv/' | relative_url }}">Full CV</a>, with details.</p>
     </aside>
   </section>
 

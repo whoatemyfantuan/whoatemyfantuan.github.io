@@ -1,6 +1,7 @@
 # Your CV. The home page timeline uses education and positions (newest first);
 # the /cv/ page shows everything, including the details lists.
 #   when: what is printed; start: a number used for sorting (newest first)
+#   home: false keeps an entry off the home page timeline (it stays on /cv/)
 
 education:
   - when: 2025–present
@@ -20,8 +21,8 @@ education:
     note: Joint 2+2 program
 
 positions:
-  - when: 2023–2025
-    start: 2023.9
+  - when: 2024–2025
+    start: 2024.9
     title: Graduate Research Assistant
     place: Yale University
     group: research
@@ -31,6 +32,7 @@ positions:
   - when: Summer 2022
     start: 2022.6
     title: Statistical Researcher, summer industrial research project
+    home: false
     place: University of Liverpool
     group: research
     note: Supervised by Dr. Emmanuel Coffie
@@ -40,6 +42,7 @@ positions:
   - when: Summer 2022
     start: 2022.5
     title: Biostatistics Programmer (intern)
+    home: false
     place: Sanofi, Biostatistics Department
     group: industry
     details:
@@ -48,6 +51,7 @@ positions:
   - when: Summer 2021
     start: 2021.5
     title: Recommendation Algorithm Intern
+    home: false
     place: Didi Chuxing, Map Division
     group: industry
     details:
@@ -56,6 +60,7 @@ positions:
   - when: Summer 2020
     start: 2020.5
     title: Data Analyst Intern
+    home: false
     place: Lianchu Securities, Sales Department
     group: industry
     details:
