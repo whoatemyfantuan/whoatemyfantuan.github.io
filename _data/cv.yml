@@ -2,19 +2,24 @@
 # the /cv/ page shows everything, including the details lists.
 #   when: what is printed; start: a number used for sorting (newest first)
 #   home: false keeps an entry off the home page timeline (it stays on /cv/)
+#   id (degrees) and under (positions): a position is listed under the degree
+#   whose id it names, in the home page timeline
 
 education:
   - when: 2025–present
+    id: phd
     start: 2025
     title: PhD in Statistics
     place: Michigan State University
     note: Advisors Prof. Hao Zhang and Prof. Yimin Xiao
   - when: 2023–2025
+    id: mph
     start: 2023
     title: MPH in Biostatistics
     place: Yale University
     note: Thesis advisors Prof. Shuangge Ma, Prof. Zhenqiu Lin and Prof. Hao Mei
   - when: 2019–2023
+    id: bsc
     start: 2019
     title: BSc in Mathematics
     place: Xi’an Jiaotong-Liverpool University (2019–2021) and University of Liverpool (2021–2023)
@@ -23,18 +28,21 @@ education:
 positions:
   - when: 2026–present
     start: 2026
+    under: phd
     title: Research Assistant
     place: Michigan State University
     group: research
     note: "Advisor: Professor Hao Zhang"
   - when: 2025–2026
     start: 2025.7
+    under: phd
     title: Teaching Assistant
     place: Michigan State University
     group: teaching
     note: STT 200, Statistical Methods
   - when: 2024–2025
     start: 2024.9
+    under: mph
     title: Graduate Research Assistant
     place: Yale University
     group: research
@@ -43,6 +51,7 @@ positions:
       - Used conditional graphical models to construct the clinical human disease network.
   - when: Summer 2022
     start: 2022.6
+    under: bsc
     title: Statistical Researcher, summer industrial research project
     home: false
     place: University of Liverpool
@@ -53,6 +62,7 @@ positions:
       - "Report: [Constructing Ghana Mortality Table via Negative Binomial Regression](/assets/Report_Group5.pdf)"
   - when: Summer 2022
     start: 2022.5
+    under: bsc
     title: Biostatistics Programmer (intern)
     home: false
     place: Sanofi, Biostatistics Department
@@ -62,6 +72,7 @@ positions:
       - Used Markov chain Monte Carlo to model changes in the target variable across study visits.
   - when: Summer 2021
     start: 2021.5
+    under: bsc
     title: Recommendation Algorithm Intern
     home: false
     place: Didi Chuxing, Map Division
@@ -71,6 +82,7 @@ positions:
       - Built a daily-updated training pipeline with knowledge distillation and online learning (Spark, TensorFlow), with online gains of up to 0.15 percentage points.
   - when: Summer 2020
     start: 2020.5
+    under: bsc
     title: Data Analyst Intern
     home: false
     place: Lianchu Securities, Sales Department

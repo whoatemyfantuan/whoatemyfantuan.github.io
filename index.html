@@ -113,16 +113,36 @@ redirect_from:
   <section class="section" id="experience" aria-labelledby="experience-title">
     <h2 class="section-title" id="experience-title">{% include anchor.html id="experience" %}Experience</h2>
     <div class="section-body">
-      {%- assign home_positions = site.data.cv.positions | where_exp: "item", "item.home != false" %}
-      {%- assign timeline = site.data.cv.education | concat: home_positions | sort: "start" | reverse %}
+      {%- comment -%} One block per degree, with the positions held during it underneath. {%- endcomment -%}
+      {%- assign shown = site.data.cv.positions | where_exp: "item", "item.home != false" %}
+      {%- assign loose = shown | where_exp: "item", "item.under == nil" %}
+      {%- assign heads = site.data.cv.education | concat: loose | sort: "start" | reverse %}
       <ol class="timeline">
-        {%- for item in timeline %}
-        <li class="tl-item{% unless item.group %} tl-degree{% endunless %}">
-          <span class="tl-when">{{ item.when }}</span>
-          <div class="tl-what">
-            <p class="tl-title">{{ item.title }}</p>
-            <p class="tl-place">{{ item.place }}{% if item.note %}. {{ item.note }}{% endif %}</p>
+        {%- for head in heads %}
+        <li class="tl-group">
+          <div class="tl-item{% unless head.group %} tl-degree{% endunless %}">
+            <span class="tl-when">{{ head.when }}</span>
+            <div class="tl-what">
+              <p class="tl-title">{{ head.title }}</p>
+              <p class="tl-place">{{ head.place }}{% if head.note %}. {{ head.note }}{% endif %}</p>
+            </div>
           </div>
+          {%- if head.id %}
+          {%- assign subs = shown | where: "under", head.id | sort: "start" | reverse %}
+          {%- if subs.size > 0 %}
+          <ol class="tl-sub">
+            {%- for item in subs %}
+            <li class="tl-item tl-position">
+              <span class="tl-when">{{ item.when }}</span>
+              <div class="tl-what">
+                <p class="tl-title">{{ item.title }}</p>
+                <p class="tl-place">{{ item.place }}{% if item.note %}. {{ item.note }}{% endif %}</p>
+              </div>
+            </li>
+            {%- endfor %}
+          </ol>
+          {%- endif %}
+          {%- endif %}
         </li>
         {%- endfor %}
       </ol>

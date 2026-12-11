@@ -586,6 +586,15 @@ sub { line-height: 0; }
 }
 .tl-degree::after { background: var(--accent); }
 
+/* Each degree is its own block; its positions sit underneath, indented. */
+.tl-group + .tl-group { margin-top: 34px; }
+.tl-sub { margin: 0; padding: 0; list-style: none; }
+.tl-degree { padding-bottom: 14px; }
+.tl-position { padding-bottom: 12px; }
+.tl-position .tl-what { padding-left: 20px; }
+.tl-position .tl-title { font-weight: 400; }
+.tl-position::after { top: 10px; left: calc(var(--when) + 13px); width: 8px; height: 8px; }
+
 .tl-when {
   color: var(--ink-2);
   font-size: 15px;
@@ -834,6 +843,8 @@ a.button { text-decoration: none; }
   .cv-wide { margin-left: calc(var(--when) + 22px); }
   .tl-item::before { left: calc(var(--when) + 10.5px); }
   .tl-item::after { left: calc(var(--when) + 6px); }
+  .tl-position::after { left: calc(var(--when) + 7px); }
+  .tl-position .tl-what { padding-left: 14px; }
   .tl-when, .post-item time, .cv-when, .cv-skills dt { font-size: 14px; }
   .post-item-title { font-size: 20px; line-height: 1.3; }
   .pdf-frame { display: none; }
