@@ -21,6 +21,18 @@ education:
     note: Joint 2+2 program
 
 positions:
+  - when: 2026–present
+    start: 2026
+    title: Research Assistant
+    place: Michigan State University
+    group: research
+    note: "Advisor: Professor Hao Zhang"
+  - when: 2025–2026
+    start: 2025.7
+    title: Teaching Assistant
+    place: Michigan State University
+    group: teaching
+    note: STT 200, Statistical Methods
   - when: 2024–2025
     start: 2024.9
     title: Graduate Research Assistant

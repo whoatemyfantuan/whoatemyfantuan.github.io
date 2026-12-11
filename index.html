@@ -103,7 +103,7 @@ redirect_from:
         {%- for item in site.data.teaching %}
         <li class="entry">
           <h3 class="entry-title">{{ item.course }}</h3>
-          <p class="entry-meta">{{ item.role }}, {{ item.place }}, {{ item.term }}. Instructor: {{ item.instructor }}</p>
+          <p class="entry-meta">{{ item.role }}, {{ item.place }}, {{ item.term }}.{% if item.instructor %} Instructor: {{ item.instructor }}{% endif %}</p>
         </li>
         {%- endfor %}
       </ul>
@@ -121,7 +121,7 @@ redirect_from:
           <span class="tl-when">{{ item.when }}</span>
           <div class="tl-what">
             <p class="tl-title">{{ item.title }}</p>
-            <p class="tl-place">{{ item.place }}</p>
+            <p class="tl-place">{{ item.place }}{% if item.note %}. {{ item.note }}{% endif %}</p>
           </div>
         </li>
         {%- endfor %}

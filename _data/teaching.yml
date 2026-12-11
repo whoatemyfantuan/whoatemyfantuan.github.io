@@ -1,4 +1,11 @@
 # Teaching, newest first. Shown on the home page and the CV.
+#   instructor: optional; when: optional short dates for the CV's date column
+
+- course: "STT 200: Statistical Methods"
+  role: Teaching Assistant
+  place: Michigan State University, Department of Statistics and Probability
+  term: Fall 2025 and Spring 2026
+  when: 2025–2026
 
 - course: "BIS 628: Longitudinal and Multilevel Data Analysis"
   role: Teaching Fellow

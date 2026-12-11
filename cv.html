@@ -66,10 +66,10 @@ redirect_from:
     <ol class="cv-rows">
       {%- for item in site.data.teaching %}
       <li class="cv-row">
-        <span class="cv-when">{{ item.term }}</span>
+        <span class="cv-when">{{ item.when | default: item.term }}</span>
         <div class="cv-what">
           <p class="cv-title">{{ item.role }}, {{ item.course }}</p>
-          <p class="cv-place">{{ item.place }}. Instructor: {{ item.instructor }}</p>
+          <p class="cv-place">{{ item.place }}{% if item.instructor %}. Instructor: {{ item.instructor }}{% endif %}{% if item.when %}. {{ item.term }}{% endif %}</p>
         </div>
       </li>
       {%- endfor %}
