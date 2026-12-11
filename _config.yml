@@ -21,7 +21,7 @@ author:
   affiliation: Michigan State University
   affiliation_url: https://stt.natsci.msu.edu/
   location: East Lansing, Michigan
-  lede: I study optimal transport and its applications in spatial statistics.
+  lede: ""   # optional sentence under your role; leave empty to hide it
   keywords:
     - optimal transport
     - spatial statistics

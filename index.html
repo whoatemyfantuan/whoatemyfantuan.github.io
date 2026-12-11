@@ -20,7 +20,9 @@ redirect_from:
     <img class="portrait" src="{{ author.photo | relative_url }}" alt="Portrait of {{ author.short_name }}" width="112" height="112">
     <h1 class="hero-name">{{ author.name }}</h1>
     <p class="hero-role">{{ author.role }} at <a href="{{ author.affiliation_url }}">{{ author.affiliation }}</a></p>
+    {%- if author.lede and author.lede != "" %}
     <p class="hero-lede">{{ author.lede }}</p>
+    {%- endif %}
     <ul class="hero-links">
       {%- for link in site.links %}
       {%- if link.url contains "://" or link.url contains "mailto:" %}{% assign href = link.url %}{% else %}{% assign href = link.url | relative_url %}{% endif %}
