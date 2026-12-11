@@ -40,29 +40,13 @@ positions:
     place: Yale University
     group: research
     note: With Prof. Shuangge Ma
-    details:
-      - Used conditional graphical models to construct the clinical human disease network.
-  - when: Summer 2022
-    start: 2022.6
-    under: bsc
-    title: Statistical Researcher, summer industrial research project
-    home: false
-    place: University of Liverpool
-    group: research
-    note: Supervised by Dr. Emmanuel Coffie
-    details:
-      - Built a Ghana mortality table with negative binomial regression in R and forecast death rates for 2021–2025 as a pricing basis.
-      - "Report: [Constructing Ghana Mortality Table via Negative Binomial Regression](/assets/Report_Group5.pdf)"
   - when: Summer 2022
     start: 2022.5
     under: bsc
-    title: Biostatistics Programmer (intern)
+    title: Biostatistics Programmer Intern
     home: false
     place: Sanofi, Biostatistics Department
     group: industry
-    details:
-      - Analyzed the efficacy of experimental drugs in clinical studies with SAS, using hypothesis tests and statistical models.
-      - Used Markov chain Monte Carlo to model changes in the target variable across study visits.
   - when: Summer 2021
     start: 2021.5
     under: bsc
@@ -70,9 +54,6 @@ positions:
     home: false
     place: Didi Chuxing, Map Division
     group: industry
-    details:
-      - Ran feature-ablation experiments on a Wide & Deep pick-up point recommendation model; analysis of Wi-Fi features improved location accuracy by 0.12 percentage points.
-      - Built a daily-updated training pipeline with knowledge distillation and online learning (Spark, TensorFlow), with online gains of up to 0.15 percentage points.
   - when: Summer 2020
     start: 2020.5
     under: bsc
@@ -80,8 +61,6 @@ positions:
     home: false
     place: Lianchu Securities, Sales Department
     group: industry
-    details:
-      - Analyzed fund client billing data and used R and SAS to find anomalies for the annual audit.
 
 skills:
   - area: Programming

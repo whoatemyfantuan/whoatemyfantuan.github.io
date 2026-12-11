@@ -10,7 +10,6 @@ redirect_from:
 ---
 {%- comment -%} The CV is built from _data/cv.yml, _data/teaching.yml and _data/publications.yml. {%- endcomment -%}
 {%- assign author = site.author -%}
-{%- assign research = site.data.cv.positions | where: "group", "research" -%}
 {%- assign industry = site.data.cv.positions | where: "group", "industry" -%}
 <article class="wrap cv">
   <header class="cv-head">
@@ -49,16 +48,24 @@ redirect_from:
   </section>
   {%- endif %}
 
-  {%- if research.size > 0 %}
   <section class="cv-section" aria-labelledby="cv-research">
-    <h2 id="cv-research">Research experience</h2>
-    <ol class="cv-rows">
-      {%- for item in research %}
-      {% include cv-row.html item=item %}
+    <h2 id="cv-research">Research</h2>
+    {%- if site.data.research.size > 0 %}
+    <ol class="cv-rows cv-plain">
+      {%- for item in site.data.research %}
+      <li class="cv-row">
+        <span class="cv-when"></span>
+        <div class="cv-what">
+          <p class="cv-title">{{ item.title }}</p>
+          {%- if item.meta %}<p class="cv-place">{{ item.meta }}</p>{% endif %}
+        </div>
+      </li>
       {%- endfor %}
     </ol>
+    {%- else %}
+    <p class="cv-wide">N/A</p>
+    {%- endif %}
   </section>
-  {%- endif %}
 
   {%- if site.data.teaching.size > 0 %}
   <section class="cv-section" aria-labelledby="cv-teaching">
