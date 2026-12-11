@@ -85,6 +85,25 @@ body {
 
 img, svg, canvas { display: block; max-width: 100%; }
 
+/* The formula cloud behind every page (made by _tools/make_formula_cloud.cjs).
+   Raise --cloud-opacity to make the formulas stronger, lower it to fade them. */
+:root { --cloud-opacity: 0.1; --cloud-image: url("../img/formula-cloud-light.svg"); }
+:root[data-theme="dark"] { --cloud-opacity: 0.1; --cloud-image: url("../img/formula-cloud-dark.svg"); }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--cloud-image);
+  background-repeat: repeat;
+  background-position: center top;
+  background-size: 1600px auto;
+  opacity: var(--cloud-opacity);
+}
+@media (max-width: 760px) { body::before { background-size: 1150px auto; } }
+@media print { body::before { display: none; } }
+
 a {
   color: var(--accent);
   text-decoration-line: underline;

@@ -62,6 +62,14 @@ python3 _tools/make_figure_data.py --preview
 
 Edit the shapes in that script, rerun it and commit the new `ot-data.js`.
 
+## Formula cloud
+
+The faint probability formulas behind every page are drawn from
+`assets/img/formula-cloud-light.svg` and `formula-cloud-dark.svg`. To change
+the formulas, edit the list in `_tools/make_formula_cloud.cjs` and run it (needs
+Node.js and `npm install mathjax-full@3`). To make the cloud stronger or
+fainter, change `--cloud-opacity` near the top of `assets/css/site.css`.
+
 ## Preview on your own computer (optional)
 
 ```sh
